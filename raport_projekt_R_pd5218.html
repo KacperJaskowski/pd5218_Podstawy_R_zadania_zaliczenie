@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="pd5218">
+<meta name="dcterms.date" content="2026-04-04">
+
+<title>Analiza czynników ryzyka chorób serca - Projekt Zaliczeniowy</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="raport_projekt_R_pd5218_files/libs/clipboard/clipboard.min.js"></script>
+<script src="raport_projekt_R_pd5218_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="raport_projekt_R_pd5218_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="raport_projekt_R_pd5218_files/libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="raport_projekt_R_pd5218_files/libs/quarto-html/popper.min.js"></script>
+<script src="raport_projekt_R_pd5218_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="raport_projekt_R_pd5218_files/libs/quarto-html/anchor.min.js"></script>
+<link href="raport_projekt_R_pd5218_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="raport_projekt_R_pd5218_files/libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="raport_projekt_R_pd5218_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="raport_projekt_R_pd5218_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="raport_projekt_R_pd5218_files/libs/bootstrap/bootstrap-9e3ffae467580fdb927a41352e75a2e0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Analiza czynników ryzyka chorób serca - Projekt Zaliczeniowy</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>pd5218 </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">April 4, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="wstęp-i-cel-projektu" class="level1">
+<h1>Wstęp i Cel Projektu</h1>
+<p>Niniejszy raport przedstawia kompleksową analizę danych medycznych dotyczących czynników ryzyka wystąpienia chorób serca. Celem projektu jest demonstracja pełnej ścieżki analitycznej: od importu i czyszczenia danych, poprzez ich imputację i eksplorację, aż po zaawansowane testy statystyczne i wizualizację.</p>
+<hr>
+</section>
+<section id="importowanie-i-wstępna-inspekcja-danych" class="level1">
+<h1>Importowanie i wstępna inspekcja danych</h1>
+<p>Wczytuje niezbędne biblioteki oraz zestaw danych z pliku <code>heart.csv</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(mice)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co">#Wczytaj dane wykorzystując odpowiednie funkcje importu</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>dane_serce <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"heart.csv"</span>, <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co">#Sprawdź i pokaż strukturę danych</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">View</span>(dane_serce)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co">#Zmieniam nazwy kolumn na bardziej czytelne</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(dane_serce) <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Wiek"</span>, <span class="st">"Plec"</span>, <span class="st">"Typ_bolu_klatki"</span>, <span class="st">"Cisnienie_spoczynkowe"</span>, <span class="st">"Cholesterol"</span>, </span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Cukier_nadczczo"</span>, <span class="st">"Wynik_EKG"</span>, <span class="st">"Max_tetno"</span>, <span class="st">"Bol_wysilkowy"</span>, </span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Obnizenie_ST"</span>, <span class="st">"Nachylenie_ST"</span>, <span class="st">"Liczba_naczyn"</span>, <span class="st">"Wada_Thal"</span>, <span class="st">"Diagnoza"</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="co">#Określ wymiar danych (liczba wierszy, kolumn)</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>wymiary_danych <span class="ot">&lt;-</span> <span class="fu">dim</span>(dane_serce)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Wymiary danych: "</span>, wymiary_danych[<span class="dv">1</span>], <span class="st">" wierszy oraz "</span>, wymiary_danych[<span class="dv">2</span>], <span class="st">" kolumn.</span><span class="sc">\n\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Wymiary danych:  1025  wierszy oraz  14  kolumn.</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(dane_serce)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>'data.frame':   1025 obs. of  14 variables:
+ $ Wiek                 : int  52 53 70 61 62 58 58 55 46 54 ...
+ $ Plec                 : int  1 1 1 1 0 0 1 1 1 1 ...
+ $ Typ_bolu_klatki      : int  0 0 0 0 0 0 0 0 0 0 ...
+ $ Cisnienie_spoczynkowe: int  125 140 145 148 138 100 114 160 120 122 ...
+ $ Cholesterol          : int  212 203 174 203 294 248 318 289 249 286 ...
+ $ Cukier_nadczczo      : int  0 1 0 0 1 0 0 0 0 0 ...
+ $ Wynik_EKG            : int  1 0 1 1 1 0 2 0 0 0 ...
+ $ Max_tetno            : int  168 155 125 161 106 122 140 145 144 116 ...
+ $ Bol_wysilkowy        : int  0 1 1 0 0 0 0 1 0 1 ...
+ $ Obnizenie_ST         : num  1 3.1 2.6 0 1.9 1 4.4 0.8 0.8 3.2 ...
+ $ Nachylenie_ST        : int  2 0 0 2 1 1 0 1 2 1 ...
+ $ Liczba_naczyn        : int  2 0 0 1 3 0 3 1 0 2 ...
+ $ Wada_Thal            : int  3 3 3 3 2 2 1 3 3 2 ...
+ $ Diagnoza             : int  0 0 0 0 0 1 0 0 0 0 ...</code></pre>
+</div>
+</div>
+<p>Wyświetlam pierwsze 10 i ostatnie 5 wierszy:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Wyświetl pierwsze 10 wierszy</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">head</span>(dane_serce, <span class="dv">10</span>))</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co">#Wyświetl ostatnie 5 wierszy</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">tail</span>(dane_serce, <span class="dv">5</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   Wiek Plec Typ_bolu_klatki Cisnienie_spoczynkowe Cholesterol Cukier_nadczczo
+1    52    1               0                   125         212               0
+2    53    1               0                   140         203               1
+3    70    1               0                   145         174               0
+4    61    1               0                   148         203               0
+5    62    0               0                   138         294               1
+6    58    0               0                   100         248               0
+7    58    1               0                   114         318               0
+8    55    1               0                   160         289               0
+9    46    1               0                   120         249               0
+10   54    1               0                   122         286               0
+   Wynik_EKG Max_tetno Bol_wysilkowy Obnizenie_ST Nachylenie_ST Liczba_naczyn
+1          1       168             0          1.0             2             2
+2          0       155             1          3.1             0             0
+3          1       125             1          2.6             0             0
+4          1       161             0          0.0             2             1
+5          1       106             0          1.9             1             3
+6          0       122             0          1.0             1             0
+7          2       140             0          4.4             0             3
+8          0       145             1          0.8             1             1
+9          0       144             0          0.8             2             0
+10         0       116             1          3.2             1             2
+   Wada_Thal Diagnoza
+1          3        0
+2          3        0
+3          3        0
+4          3        0
+5          2        0
+6          2        1
+7          1        0
+8          3        0
+9          3        0
+10         2        0
+     Wiek Plec Typ_bolu_klatki Cisnienie_spoczynkowe Cholesterol
+1021   59    1               1                   140         221
+1022   60    1               0                   125         258
+1023   47    1               0                   110         275
+1024   50    0               0                   110         254
+1025   54    1               0                   120         188
+     Cukier_nadczczo Wynik_EKG Max_tetno Bol_wysilkowy Obnizenie_ST
+1021               0         1       164             1          0.0
+1022               0         0       141             1          2.8
+1023               0         0       118             1          1.0
+1024               0         0       159             0          0.0
+1025               0         1       113             0          1.4
+     Nachylenie_ST Liczba_naczyn Wada_Thal Diagnoza
+1021             2             0         2        1
+1022             1             1         3        0
+1023             1             1         2        0
+1024             2             0         2        1
+1025             1             1         3        0</code></pre>
+</div>
+</div>
+<hr>
+</section>
+<section id="czyszczenie-i-przekształcanie-danych" class="level1">
+<h1>Czyszczenie i przekształcanie danych</h1>
+<p>W tej sekcji ujednolicam format nazw kolumn oraz przekształcam zmienne numeryczne kodujące płeć i diagnozę na factory.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Zmień nazwę kolumn lub wierszy na zapis dużymi literami</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(dane_serce) <span class="ot">&lt;-</span> <span class="fu">toupper</span>(<span class="fu">colnames</span>(dane_serce))</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">colnames</span>(dane_serce))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] "WIEK"                  "PLEC"                  "TYP_BOLU_KLATKI"      
+ [4] "CISNIENIE_SPOCZYNKOWE" "CHOLESTEROL"           "CUKIER_NADCZCZO"      
+ [7] "WYNIK_EKG"             "MAX_TETNO"             "BOL_WYSILKOWY"        
+[10] "OBNIZENIE_ST"          "NACHYLENIE_ST"         "LICZBA_NACZYN"        
+[13] "WADA_THAL"             "DIAGNOZA"             </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Przekształć chodź jeden typ danych w inny np. w faktory, daty, zmienne numeryczne itp.</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>dane_serce<span class="sc">$</span>PLEC <span class="ot">&lt;-</span> <span class="fu">factor</span>(dane_serce<span class="sc">$</span>PLEC, </span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>                          <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>), </span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>                          <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Kobieta"</span>, <span class="st">"Mężczyzna"</span>))</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>dane_serce<span class="sc">$</span>DIAGNOZA <span class="ot">&lt;-</span> <span class="fu">factor</span>(dane_serce<span class="sc">$</span>DIAGNOZA, </span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>                              <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>), </span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>                              <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Zdrowy"</span>, <span class="st">"Chory"</span>))</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(dane_serce[, <span class="fu">c</span>(<span class="st">"PLEC"</span>, <span class="st">"DIAGNOZA"</span>)])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>'data.frame':   1025 obs. of  2 variables:
+ $ PLEC    : Factor w/ 2 levels "Kobieta","Mężczyzna": 2 2 2 2 1 1 2 2 2 2 ...
+ $ DIAGNOZA: Factor w/ 2 levels "Zdrowy","Chory": 1 1 1 1 1 2 1 1 1 1 ...</code></pre>
+</div>
+</div>
+<hr>
+</section>
+<section id="imputacja-brakujących-wartości" class="level1">
+<h1>Imputacja brakujących wartości</h1>
+<p>Aby zademonstrować radzenie sobie z ubytkami w danych, wprowadzam sztuczne braki (<code>NA</code>), a następnie wykorzystuje pakiet <code>mice</code> w celu ich zaimputowania.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Zidentyfikuj brakujące wartości (NA) - nawet jeśli w wybranym zbiorze danych nie ma brakujących wartości, </span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="co">#to usuń przynajmniej 3 wartości z dowolnie wybranych przez siebie pozycji.</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>dane_serce<span class="sc">$</span>CHOLESTEROL[<span class="fu">sample</span>(<span class="dv">1</span><span class="sc">:</span><span class="fu">nrow</span>(dane_serce), <span class="dv">5</span>)] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>dane_serce<span class="sc">$</span>WIEK[<span class="fu">sample</span>(<span class="dv">1</span><span class="sc">:</span><span class="fu">nrow</span>(dane_serce), <span class="dv">5</span>)] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>dane_serce<span class="sc">$</span>MAX_TETNO[<span class="fu">sample</span>(<span class="dv">1</span><span class="sc">:</span><span class="fu">nrow</span>(dane_serce), <span class="dv">5</span>)] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">colSums</span>(<span class="fu">is.na</span>(dane_serce)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>                 WIEK                  PLEC       TYP_BOLU_KLATKI 
+                    5                     0                     0 
+CISNIENIE_SPOCZYNKOWE           CHOLESTEROL       CUKIER_NADCZCZO 
+                    0                     5                     0 
+            WYNIK_EKG             MAX_TETNO         BOL_WYSILKOWY 
+                    0                     5                     0 
+         OBNIZENIE_ST         NACHYLENIE_ST         LICZBA_NACZYN 
+                    0                     0                     0 
+            WADA_THAL              DIAGNOZA 
+                    0                     0 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Zastąp wartość NA wartością średnią dla danej kolumny</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>dane_imputowane <span class="ot">&lt;-</span> <span class="fu">mice</span>(dane_serce, <span class="at">m =</span> <span class="dv">5</span>, <span class="at">method =</span> <span class="st">"pmm"</span>, <span class="at">printFlag =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>dane_serce <span class="ot">&lt;-</span> <span class="fu">complete</span>(dane_imputowane)</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">colSums</span>(<span class="fu">is.na</span>(dane_serce)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>                 WIEK                  PLEC       TYP_BOLU_KLATKI 
+                    0                     0                     0 
+CISNIENIE_SPOCZYNKOWE           CHOLESTEROL       CUKIER_NADCZCZO 
+                    0                     0                     0 
+            WYNIK_EKG             MAX_TETNO         BOL_WYSILKOWY 
+                    0                     0                     0 
+         OBNIZENIE_ST         NACHYLENIE_ST         LICZBA_NACZYN 
+                    0                     0                     0 
+            WADA_THAL              DIAGNOZA 
+                    0                     0 </code></pre>
+</div>
+</div>
+<hr>
+</section>
+<section id="analiza-eksploracyjna-danych-pakiet-dplyr" class="level1">
+<h1>Analiza eksploracyjna danych (pakiet dplyr)</h1>
+<p>Za pomocą pakietu <code>dplyr</code> badam profil statystyczny pacjentów w grupach, a także identyfikuje specyficzny przypadek kliniczny (młodych pacjentów mocno obciążonych kardiologicznie).</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Na ramce danych wykorzystaj przynajmniej 4 różne funkcje z pakietu dplyr służące np. do: </span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="co">#filtrowania, wybierania kolumn i ich modyfikowania, agregowania, sortowania, grupowania itp.</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>profil_pacjentow <span class="ot">&lt;-</span> dane_serce <span class="sc">%&gt;%</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(DIAGNOZA, PLEC) <span class="sc">%&gt;%</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">Liczba_Pacjentow =</span> <span class="fu">n</span>(),</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">Sredni_Wiek =</span> <span class="fu">round</span>(<span class="fu">mean</span>(WIEK, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="dv">1</span>),</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">Sredni_Chol =</span> <span class="fu">round</span>(<span class="fu">mean</span>(CHOLESTEROL, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="dv">1</span>),</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">Srednie_Tetno =</span> <span class="fu">round</span>(<span class="fu">mean</span>(MAX_TETNO, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="dv">1</span>),</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(Sredni_Wiek)) </span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(profil_pacjentow)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 6
+# Groups:   DIAGNOZA [2]
+  DIAGNOZA PLEC      Liczba_Pacjentow Sredni_Wiek Sredni_Chol Srednie_Tetno
+  &lt;fct&gt;    &lt;fct&gt;                &lt;int&gt;       &lt;dbl&gt;       &lt;dbl&gt;         &lt;dbl&gt;
+1 Zdrowy   Kobieta                 86        59.1        277.          142.
+2 Zdrowy   Mężczyzna              413        56.1        246           138.
+3 Chory    Kobieta                226        54.6        256.          154.
+4 Chory    Mężczyzna              300        50.8        230.          162 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>mlodzi_chorzy <span class="ot">&lt;-</span> dane_serce <span class="sc">%&gt;%</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(DIAGNOZA <span class="sc">==</span> <span class="st">"Chory"</span> <span class="sc">&amp;</span> WIEK <span class="sc">&lt;</span> <span class="dv">50</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(WIEK, PLEC, CHOLESTEROL, MAX_TETNO, CISNIENIE_SPOCZYNKOWE) <span class="sc">%&gt;%</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">Wskaznik_Obciazenia =</span> <span class="fu">round</span>((CISNIENIE_SPOCZYNKOWE <span class="sc">+</span> CHOLESTEROL) <span class="sc">/</span> MAX_TETNO, <span class="dv">2</span>)</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(Wskaznik_Obciazenia))</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Liczba młodych pacjentów z podejrzeniem choroby wieńcowej"</span>, <span class="fu">nrow</span>(mlodzi_chorzy))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Liczba młodych pacjentów z podejrzeniem choroby wieńcowej 199</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Pierwsze 5 najbardziej obciążonych przypadków:</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Pierwsze 5 najbardziej obciążonych przypadków:</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">head</span>(mlodzi_chorzy, <span class="dv">5</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  WIEK    PLEC CHOLESTEROL MAX_TETNO CISNIENIE_SPOCZYNKOWE Wskaznik_Obciazenia
+1   42 Kobieta         265       122                   102                3.01
+2   42 Kobieta         265       122                   102                3.01
+3   42 Kobieta         265       122                   102                3.01
+4   48 Kobieta         275       139                   130                2.91
+5   48 Kobieta         275       139                   130                2.91</code></pre>
+</div>
+</div>
+<hr>
+</section>
+<section id="statystyka-opisowa" class="level1">
+<h1>Statystyka opisowa</h1>
+<p>Obliczam miary tendencji centralnej, miary rozproszenia oraz generuje tabele krzyżowe pozwalające zaobserwować strukturę badanej populacji.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Oblicz podstawowe statystyki opisowe dla zmiennych numerycznych:</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="co">#minimum, maksimum, średnia, mediana, moda, odchylenie standardowe</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>oblicz_mode <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>  unikalne <span class="ot">&lt;-</span> <span class="fu">unique</span>(<span class="fu">na.omit</span>(x))</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>  unikalne[<span class="fu">which.max</span>(<span class="fu">tabulate</span>(<span class="fu">match</span>(x, unikalne)))]</span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>zmienne_num <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"WIEK"</span>, <span class="st">"CHOLESTEROL"</span>, <span class="st">"MAX_TETNO"</span>, <span class="st">"CISNIENIE_SPOCZYNKOWE"</span>)</span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a>statystyki_numeryczne <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">Zmienna =</span> zmienne_num,</span>
+<span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">Minimum =</span> <span class="fu">sapply</span>(dane_serce[zmienne_num], min, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb23-14"><a href="#cb23-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">Maksimum =</span> <span class="fu">sapply</span>(dane_serce[zmienne_num], max, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb23-15"><a href="#cb23-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">Srednia =</span> <span class="fu">round</span>(<span class="fu">sapply</span>(dane_serce[zmienne_num], mean, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="dv">2</span>),</span>
+<span id="cb23-16"><a href="#cb23-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">Mediana =</span> <span class="fu">sapply</span>(dane_serce[zmienne_num], median, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb23-17"><a href="#cb23-17" aria-hidden="true" tabindex="-1"></a>  <span class="at">Moda =</span> <span class="fu">sapply</span>(dane_serce[zmienne_num], oblicz_mode),</span>
+<span id="cb23-18"><a href="#cb23-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">Odchylenie_Std =</span> <span class="fu">round</span>(<span class="fu">sapply</span>(dane_serce[zmienne_num], sd, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="dv">2</span>)</span>
+<span id="cb23-19"><a href="#cb23-19" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb23-20"><a href="#cb23-20" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(statystyki_numeryczne)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>                                    Zmienna Minimum Maksimum Srednia Mediana
+WIEK                                   WIEK      29       77   54.45      56
+CHOLESTEROL                     CHOLESTEROL     126      564  246.09     240
+MAX_TETNO                         MAX_TETNO      71      202  149.12     152
+CISNIENIE_SPOCZYNKOWE CISNIENIE_SPOCZYNKOWE      94      200  131.61     130
+                      Moda Odchylenie_Std
+WIEK                    58           9.06
+CHOLESTEROL            204          51.59
+MAX_TETNO              162          23.02
+CISNIENIE_SPOCZYNKOWE  120          17.52</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co">#kwartyle</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"</span><span class="sc">\n</span><span class="st">--- Kwartyle dla zmiennych numerycznych ---</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+--- Kwartyle dla zmiennych numerycznych ---</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">apply</span>(dane_serce[zmienne_num], <span class="dv">2</span>, quantile, <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>     WIEK CHOLESTEROL MAX_TETNO CISNIENIE_SPOCZYNKOWE
+0%     29         126        71                    94
+25%    48         211       132                   120
+50%    56         240       152                   130
+75%    61         275       166                   140
+100%   77         564       202                   200</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Przygotuj tabele częstości dla zmiennych kategorycznych, jeżeli ich nie masz to utwórz takie dane</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Rozkład płci:</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rozkład płci:</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">table</span>(dane_serce<span class="sc">$</span>PLEC))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+  Kobieta Mężczyzna 
+      312       713 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"</span><span class="sc">\n</span><span class="st">2. Częstość występowania diagnozy:</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+2. Częstość występowania diagnozy:</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">table</span>(dane_serce<span class="sc">$</span>DIAGNOZA))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Zdrowy  Chory 
+   499    526 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>tabela_krzyzowa <span class="ot">&lt;-</span> <span class="fu">table</span>(dane_serce<span class="sc">$</span>DIAGNOZA, dane_serce<span class="sc">$</span>PLEC)</span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(tabela_krzyzowa)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>        
+         Kobieta Mężczyzna
+  Zdrowy      86       413
+  Chory      226       300</code></pre>
+</div>
+</div>
+<hr>
+</section>
+<section id="testowanie-statystyczne" class="level1">
+<h1>Testowanie statystyczne</h1>
+<p>Wykonuje parametryczny test t-Studenta (test Welcha), aby matematycznie zweryfikować, czy maksymalne tętno pacjenta zależy od jego statusu chorobowego.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Wykonaj dowolny test parametryczny lub nieparametryczny na wybranych danych i zinterpretuj jego wynik</span></span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Hipoteza: Maksymalne tętno (MAX_TETNO) różni się w zależności od DIAGNOZY.</span><span class="sc">\n\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Hipoteza: Maksymalne tętno (MAX_TETNO) różni się w zależności od DIAGNOZY.</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>wynik_ttest <span class="ot">&lt;-</span> <span class="fu">t.test</span>(MAX_TETNO <span class="sc">~</span> DIAGNOZA, <span class="at">data =</span> dane_serce)</span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(wynik_ttest)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Welch Two Sample t-test
+
+data:  MAX_TETNO by DIAGNOZA
+t = -14.833, df = 976.15, p-value &lt; 2.2e-16
+alternative hypothesis: true difference in means between group Zdrowy and group Chory is not equal to 0
+95 percent confidence interval:
+ -22.01102 -16.86749
+sample estimates:
+mean in group Zdrowy  mean in group Chory 
+            139.1463             158.5856 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span>(wynik_ttest<span class="sc">$</span>p.value <span class="sc">&lt;</span> <span class="fl">0.05</span>) {</span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"Wartość p-value ("</span>, <span class="fu">format</span>(wynik_ttest<span class="sc">$</span>p.value, <span class="at">digits=</span><span class="dv">3</span>), <span class="st">") jest mniejsza niż 0.05.</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"Wniosek: ODRZUCAMY hipotezę zerową. Istnieje statystycznie istotna różnica w maksymalnym tętnie między pacjentami zdrowymi a chorymi.</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> {</span>
+<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"Wartość p-value ("</span>, <span class="fu">format</span>(wynik_ttest<span class="sc">$</span>p.value, <span class="at">digits=</span><span class="dv">3</span>), <span class="st">") jest większa niż 0.05.</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb43-6"><a href="#cb43-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"Wniosek: Brak podstaw do odrzucenia hipotezy zerowej. Różnica nie jest istotna.</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb43-7"><a href="#cb43-7" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Wartość p-value ( 4.86e-45 ) jest mniejsza niż 0.05.
+Wniosek: ODRZUCAMY hipotezę zerową. Istnieje statystycznie istotna różnica w maksymalnym tętnie między pacjentami zdrowymi a chorymi.</code></pre>
+</div>
+</div>
+<hr>
+</section>
+<section id="wizualizacja-danych-ggplot2" class="level1">
+<h1>Wizualizacja danych (ggplot2)</h1>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Wykres pudełkowy - zestawienie diagnozy z poziomem cholesterolu</span></span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a>wykres_box <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(dane_serce, <span class="fu">aes</span>(<span class="at">x =</span> DIAGNOZA, <span class="at">y =</span> CHOLESTEROL, <span class="at">fill =</span> DIAGNOZA)) <span class="sc">+</span></span>
+<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">alpha =</span> <span class="fl">0.7</span>, <span class="at">outlier.color =</span> <span class="st">"red"</span>, <span class="at">outlier.size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span> </span>
+<span id="cb45-5"><a href="#cb45-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb45-6"><a href="#cb45-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Rozkład poziomu cholesterolu w zależności od diagnozy"</span>,</span>
+<span id="cb45-7"><a href="#cb45-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Wykres pudełkowy (Boxplot)"</span>,</span>
+<span id="cb45-8"><a href="#cb45-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Stan pacjenta"</span>,</span>
+<span id="cb45-9"><a href="#cb45-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Cholesterol (mg/dL)"</span>,</span>
+<span id="cb45-10"><a href="#cb45-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">"Diagnoza"</span></span>
+<span id="cb45-11"><a href="#cb45-11" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb45-12"><a href="#cb45-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-13"><a href="#cb45-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Zdrowy"</span> <span class="ot">=</span> <span class="st">"#2ca02c"</span>, <span class="st">"Chory"</span> <span class="ot">=</span> <span class="st">"#d62728"</span>))</span>
+<span id="cb45-14"><a href="#cb45-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-15"><a href="#cb45-15" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(wykres_box)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="raport_projekt_R_pd5218_files/figure-html/wizualizacja_box-1.png" class="img-fluid figure-img" width="768"></p>
+<figcaption>Wykres pudełkowy przedstawiający rozkład cholesterolu.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Wykres punktowy - zostawienie maksymalnego tętna z wiekiem pacjenta</span></span>
+<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a>wykres_scatter <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(dane_serce, <span class="fu">aes</span>(<span class="at">x =</span> WIEK, <span class="at">y =</span> MAX_TETNO, <span class="at">color =</span> DIAGNOZA)) <span class="sc">+</span></span>
+<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>, <span class="at">alpha =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
+<span id="cb46-4"><a href="#cb46-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">se =</span> <span class="cn">FALSE</span>, <span class="at">size =</span> <span class="fl">1.2</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb46-5"><a href="#cb46-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_light</span>() <span class="sc">+</span></span>
+<span id="cb46-6"><a href="#cb46-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb46-7"><a href="#cb46-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Zależność maksymalnego tętna od wieku pacjenta"</span>,</span>
+<span id="cb46-8"><a href="#cb46-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Z podziałem na osoby zdrowe i chore"</span>,</span>
+<span id="cb46-9"><a href="#cb46-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Wiek (lata)"</span>,</span>
+<span id="cb46-10"><a href="#cb46-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Maksymalne tętno (bpm)"</span>,</span>
+<span id="cb46-11"><a href="#cb46-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"Diagnoza"</span></span>
+<span id="cb46-12"><a href="#cb46-12" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb46-13"><a href="#cb46-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Zdrowy"</span> <span class="ot">=</span> <span class="st">"#2ca02c"</span>, <span class="st">"Chory"</span> <span class="ot">=</span> <span class="st">"#d62728"</span>))</span>
+<span id="cb46-14"><a href="#cb46-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-15"><a href="#cb46-15" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(wykres_scatter)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="raport_projekt_R_pd5218_files/figure-html/wizualizacja_scatter-1.png" class="img-fluid figure-img" width="768"></p>
+<figcaption>Zależność tętna od wieku wraz z linią regresji.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Wykres słupkowy - zestaienie liczby pacjentów z podziałem na płeć i diagnozę</span></span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>wykres_bar <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(dane_serce, <span class="fu">aes</span>(<span class="at">x =</span> PLEC, <span class="at">fill =</span> DIAGNOZA)) <span class="sc">+</span></span>
+<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">position =</span> <span class="st">"dodge"</span>, <span class="at">color =</span> <span class="st">"black"</span>, <span class="at">alpha =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_classic</span>() <span class="sc">+</span> </span>
+<span id="cb47-5"><a href="#cb47-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb47-6"><a href="#cb47-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Liczba pacjentów z podziałem na płeć i diagnozę"</span>,</span>
+<span id="cb47-7"><a href="#cb47-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Płeć pacjenta"</span>,</span>
+<span id="cb47-8"><a href="#cb47-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Liczba osób"</span>,</span>
+<span id="cb47-9"><a href="#cb47-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">"Stan zdrowia"</span></span>
+<span id="cb47-10"><a href="#cb47-10" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb47-11"><a href="#cb47-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_brewer</span>(<span class="at">palette =</span> <span class="st">"Set1"</span>) </span>
+<span id="cb47-12"><a href="#cb47-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-13"><a href="#cb47-13" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(wykres_bar)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="raport_projekt_R_pd5218_files/figure-html/wizualizacja_bar-1.png" class="img-fluid figure-img" width="768"></p>
+<figcaption>Wykres słupkowy proporcji w poszczególnych podgrupach.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<hr>
+</section>
+<section id="funkcje-własne" class="level1">
+<h1>Funkcje własne</h1>
+<p>Na koniec stworzyłem customową funkcję, która w sposób zautomatyzowany filtruje pacjentów do grupy podwyższonego ryzyka na podstawie przekazanych argumentów i zwraca tekstowy raport na ich temat.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Stwórz własną funkcję na danych z ramki danych, która pozwoli na automatyzację danych analiz np. filtrację danych na podstawie określonych wartości.</span></span>
+<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Tworzymy uniwersalną funkcję do automatycznej filtracji i raportowania</span></span>
+<span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a>znajdz_grupe_ryzyka <span class="ot">&lt;-</span> <span class="cf">function</span>(dane, <span class="at">wiek_min =</span> <span class="dv">50</span>, <span class="at">chol_min =</span> <span class="dv">200</span>, <span class="at">cisnienie_min =</span> <span class="dv">130</span>) {</span>
+<span id="cb48-4"><a href="#cb48-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-5"><a href="#cb48-5" aria-hidden="true" tabindex="-1"></a>  wyfiltrowani <span class="ot">&lt;-</span> <span class="fu">subset</span>(dane, WIEK <span class="sc">&gt;=</span> wiek_min <span class="sc">&amp;</span> </span>
+<span id="cb48-6"><a href="#cb48-6" aria-hidden="true" tabindex="-1"></a>                               CHOLESTEROL <span class="sc">&gt;=</span> chol_min <span class="sc">&amp;</span> </span>
+<span id="cb48-7"><a href="#cb48-7" aria-hidden="true" tabindex="-1"></a>                               CISNIENIE_SPOCZYNKOWE <span class="sc">&gt;=</span> cisnienie_min)</span>
+<span id="cb48-8"><a href="#cb48-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-9"><a href="#cb48-9" aria-hidden="true" tabindex="-1"></a>  liczba_osob <span class="ot">&lt;-</span> <span class="fu">nrow</span>(wyfiltrowani)</span>
+<span id="cb48-10"><a href="#cb48-10" aria-hidden="true" tabindex="-1"></a>  procent_calosci <span class="ot">&lt;-</span> <span class="fu">round</span>((liczba_osob <span class="sc">/</span> <span class="fu">nrow</span>(dane)) <span class="sc">*</span> <span class="dv">100</span>, <span class="dv">1</span>)</span>
+<span id="cb48-11"><a href="#cb48-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-12"><a href="#cb48-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"--- Grupa podwyższonego ryzyka ---</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb48-13"><a href="#cb48-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"Kryteria: Wiek &gt;="</span>, wiek_min, <span class="st">"lat | Cholesterol &gt;="</span>, chol_min, <span class="st">"mg/dL | Ciśnienie &gt;="</span>, cisnienie_min, <span class="st">"mmHg</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb48-14"><a href="#cb48-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"Znaleziono:"</span>, liczba_osob, <span class="st">"pacjentów (co stanowi"</span>, procent_calosci, <span class="st">"% badanej populacji).</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb48-15"><a href="#cb48-15" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb48-16"><a href="#cb48-16" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span>(liczba_osob <span class="sc">&gt;</span> <span class="dv">0</span>) {</span>
+<span id="cb48-17"><a href="#cb48-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">cat</span>(<span class="st">"Rozkład diagnozy w wyfiltrowanej grupie:</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb48-18"><a href="#cb48-18" aria-hidden="true" tabindex="-1"></a>    <span class="fu">print</span>(<span class="fu">table</span>(wyfiltrowani<span class="sc">$</span>DIAGNOZA))</span>
+<span id="cb48-19"><a href="#cb48-19" aria-hidden="true" tabindex="-1"></a>  } <span class="cf">else</span> {</span>
+<span id="cb48-20"><a href="#cb48-20" aria-hidden="true" tabindex="-1"></a>    <span class="fu">cat</span>(<span class="st">"Brak pacjentów spełniających powyższe kryteria.</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb48-21"><a href="#cb48-21" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb48-22"><a href="#cb48-22" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb48-23"><a href="#cb48-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">return</span>(<span class="fu">invisible</span>(wyfiltrowani))</span>
+<span id="cb48-24"><a href="#cb48-24" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb48-25"><a href="#cb48-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-26"><a href="#cb48-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-27"><a href="#cb48-27" aria-hidden="true" tabindex="-1"></a>grupa_standardowa <span class="ot">&lt;-</span> <span class="fu">znajdz_grupe_ryzyka</span>(dane_serce)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>--- Grupa podwyższonego ryzyka ---
+Kryteria: Wiek &gt;= 50 lat | Cholesterol &gt;= 200 mg/dL | Ciśnienie &gt;= 130 mmHg
+Znaleziono: 379 pacjentów (co stanowi 37 % badanej populacji).
+Rozkład diagnozy w wyfiltrowanej grupie:
+
+Zdrowy  Chory 
+   224    155 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a>grupa_ekstremalna <span class="ot">&lt;-</span> <span class="fu">znajdz_grupe_ryzyka</span>(dane_serce, <span class="at">wiek_min =</span> <span class="dv">65</span>, <span class="at">chol_min =</span> <span class="dv">280</span>, <span class="at">cisnienie_min =</span> <span class="dv">150</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>--- Grupa podwyższonego ryzyka ---
+Kryteria: Wiek &gt;= 65 lat | Cholesterol &gt;= 280 mg/dL | Ciśnienie &gt;= 150 mmHg
+Znaleziono: 10 pacjentów (co stanowi 1 % badanej populacji).
+Rozkład diagnozy w wyfiltrowanej grupie:
+
+Zdrowy  Chory 
+     4      6 </code></pre>
+</div>
+</div>
+<hr>
+<p><strong>Aplikacja Shiny</strong> Do projektu dołączono również oddzielny plik <code>projekt_shiny_pd5218_R.R</code> stanowiący realizację elementu zaawansowanego.</p>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

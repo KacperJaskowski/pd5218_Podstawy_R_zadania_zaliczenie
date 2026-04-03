@@ -1,0 +1,167 @@
+---
+title: "Raport z analizy danych RNA-seq - Ex_16"
+author: "pd5218"
+date: "`r Sys.Date()`"
+output: 
+  html_document:
+    theme: flatly
+    toc: true
+    toc_float: true
+---
+
+```{r setup, include=FALSE}
+# Globalne ustawienia bloków kodu:
+# ukrywamy ostrzeżenia (warning=FALSE) i komunikaty pakietów (message=FALSE)
+knitr::opts_chunk$set(warning = FALSE, message = FALSE)
+```
+
+## 1. Wstęp
+
+Niniejszy raport przedstawia wyniki analizy bioinformatycznej z wykorzystaniem danych sekwencjonowania **RNA-seq**. Skupiono się w nim na badaniu poziomu ekspresji genów (`Expression_Level`), istotności statystycznej (`P_value`) oraz wielkości zmiany ekspresji (`Log2FC`).
+
+> **Główne cele analizy to:**
+>
+> * Zbadanie podstawowych statystyk opisowych dla badanej próby.
+> * Wykonanie analizy rozkładu (skośność, kurtoza) oraz wizualizacja danych.
+> * Identyfikacja genów ulegających najbardziej ekstremalnym zmianom.
+> * Zapisanie wyników dla genów o istotności statystycznej do zewnętrznego pliku.
+>
+
+---
+
+## 2. Wczytanie danych
+
+W pierwszej kolejności wczytujemy niezbędne biblioteki oraz zestaw danych.
+```{r wczytanie_danych, echo=TRUE}
+library(dplyr)
+library(ggplot2)
+library(moments)
+
+sciezka <- "C:/Users/kacpe/Downloads/rna_seq_data.csv" 
+data <- read.csv(sciezka, 
+                 header = TRUE, 
+                 sep = ",", 
+                 dec = ".", 
+                 na.strings = c("", "NA"),
+                 stringsAsFactors = FALSE)
+```
+
+
+## 3. Podstawowa analiza statystyczna
+
+Poniżej przedstawiono ogólne podsumowanie zbioru danych oraz szczegółowe statystyki opisowe dla poziomu ekspresji genów. Używamy tu opcji `results='hold'`, aby wszystkie wyniki z tego bloku wyświetliły się na samym końcu.
+
+```{r statystyki, echo=TRUE, results='hold'}
+
+print(summary(data))
+cat("\n")
+
+# Statystyki opisowe dla poziomu ekspresji
+cat("Średnia: ", mean(data$Expression_Level, na.rm = TRUE), "\n")
+cat("Mediana: ", median(data$Expression_Level, na.rm = TRUE), "\n")
+cat("Minimum: ", min(data$Expression_Level, na.rm = TRUE), "\n")
+cat("Maksimum: ", max(data$Expression_Level, na.rm = TRUE), "\n")
+cat("Odchylenie standardowe: ", sd(data$Expression_Level, na.rm = TRUE), "\n")
+cat("Kwartyle:\n")
+print(quantile(data$Expression_Level, na.rm = TRUE))
+```
+
+### 3.1. Statystyki w podziale na warunki eksperymentalne
+
+```{r statystyki_warunki, echo=TRUE}
+# Podział według warunku (Condition)
+statystyki_warunki <- aggregate(Expression_Level ~ Condition, data = data, FUN = summary)
+print(statystyki_warunki)
+
+# Obliczenie odchylenia standardowego w grupach
+sd_warunki <- aggregate(Expression_Level ~ Condition, data = data, FUN = sd)
+colnames(sd_warunki)[2] <- "Odchylenie_Standardowe"
+print(sd_warunki)
+```
+
+---
+
+## 4. Wizualizacja danych i analiza rozkładu
+
+Sprawdzamy skośność i kurtozę badanej zmiennej, a następnie tworzymy histogramy. W poniższym bloku kodu wykorzystano parametry wielkości rysunku (`fig.width`, `fig.height`) oraz dodano podpis wygenerowany automatycznie pod wykresem (`fig.cap`).
+
+```{r wizualizacja, echo=TRUE, fig.width=10, fig.height=5, fig.cap="**Rycina 1.** Histogramy przedstawiające rozkład wartości P-value (po lewej) oraz rozkład wskaźnika zmian ekspresji Log2FC (po prawej)."}
+# Obliczenie parametrów rozkładu
+cat("Skośność (skewness): ", skewness(data$Expression_Level, na.rm = TRUE), "\n")
+cat("Kurtoza (kurtosis): ", kurtosis(data$Expression_Level, na.rm = TRUE), "\n")
+
+par(mfrow = c(1, 2)) 
+
+hist(data$P_value, 
+     main = "Rozkład wartości P-value", 
+     xlab = "P-value", 
+     col = "lightblue", 
+     border = "white")
+
+hist(data$Log2FC, 
+     main = "Rozkład zmian ekspresji (Log2FC)", 
+     xlab = "Log2FC", 
+     col = "lightgreen", 
+     border = "white")
+
+
+par(mfrow = c(1, 1))
+```
+
+---
+
+## 5. Analiza częstości i geny o skrajnej ekspresji
+
+W tej sekcji sprawdzamy rozkłady typów genów oraz lokalizację na chromosomach w zależności od próby. Identyfikujemy również geny o najbardziej drastycznych zmianach poziomu ekspresji.
+
+```{r czestosc_ekstrema, echo=TRUE}
+# 10 genów o najbardziej ekstremalnych zmianach ekspresji (w górę i w dół)
+ekstremalne_geny <- data[order(-abs(data$Log2FC)), ]
+top_10_ekstremalnych <- head(ekstremalne_geny, 10)
+print(top_10_ekstremalnych[, c("Gene_Symbol", "Log2FC")])
+
+# Tabele częstości i kontyngencji
+tabela_typow <- table(data$Gene_Type)
+print(tabela_typow)
+
+tabela_kontyngencji <- table(data$Chromosome, data$Condition)
+print(tabela_kontyngencji)
+```
+
+---
+
+## 6. Geny istotne statystycznie i eksport danych
+
+Na koniec wyodrębniono grupę genów, dla których wartość *P-value* jest mniejsza niż $0.05$. Otrzymane wyniki (największe i najmniejsze zmiany) zostają zapisane do zewnętrznego pliku tekstowego `significant_genes_stats.txt`.
+
+```{r zapis_do_pliku, echo=TRUE}
+# Podzbiór genów istotnych statystycznie
+istotne_geny <- subset(data, P_value < 0.05)
+
+# Obliczanie średniej zmiany ekspresji (wartość bezwzględna)
+srednia_zmiana_istotnych <- mean(abs(istotne_geny$Log2FC), na.rm = TRUE)
+
+# Znalezienie po 5 genów z największą i najmniejszą zmianą
+istotne_posortowane <- istotne_geny[order(-abs(istotne_geny$Log2FC)), ]
+top_5_najwieksze <- head(istotne_posortowane, 5)
+
+istotne_posortowane_odwrotnie <- istotne_geny[order(abs(istotne_geny$Log2FC)), ]
+top_5_najmniejsze <- head(istotne_posortowane_odwrotnie, 5)
+
+# Otwarcie strumienia zapisu do pliku
+sink("significant_genes_stats.txt")
+
+cat("Średnia zmiana istotnych genów:\n")
+cat(srednia_zmiana_istotnych, "\n\n")
+
+cat("Top 5 o największej zmianie:\n")
+print(top_5_najwieksze[, c("Gene_Symbol", "Log2FC", "P_value", "Condition")])
+cat("\n")
+
+cat("Top 5 o najmniejszej zmianie:\n")
+print(top_5_najmniejsze[, c("Gene_Symbol", "Log2FC", "P_value", "Condition")])
+
+# Zamknięcie strumienia zapisu
+sink() 
+
+```
